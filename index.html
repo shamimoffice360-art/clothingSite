@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THREADS - Fashion Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: '#171717',
+            cream: '#f5f1eb'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-white text-dark">
+
+  <!-- Navbar -->
+  <nav class="flex justify-between items-center px-6 md:px-16 py-5">
+    <h1 class="text-3xl font-black tracking-tighter">THREADS.</h1>
+
+    <div class="hidden md:flex gap-8 font-medium text-sm">
+      <a href="#" class="hover:text-gray-400">Home</a>
+      <a href="#shop" class="hover:text-gray-400">Shop</a>
+      <a href="#collection" class="hover:text-gray-400">Collections</a>
+      <a href="#about" class="hover:text-gray-400">About</a>
+    </div>
+
+    <div class="flex gap-5 items-center">
+      <button aria-label="Search">⌕</button>
+      <button onclick="showCart()" aria-label="Shopping cart">
+        🛍 <span id="cartCount">0</span>
+      </button>
+      <button class="md:hidden text-2xl" onclick="toggleMenu()">☰</button>
+    </div>
+  </nav>
+
+  <div id="mobileMenu" class="hidden px-6 pb-5 md:hidden space-y-3">
+    <a class="block" href="#">Home</a>
+    <a class="block" href="#shop">Shop</a>
+    <a class="block" href="#collection">Collections</a>
+    <a class="block" href="#about">About</a>
+  </div>
+
+  <!-- Hero -->
+  <section class="mx-4 md:mx-10 bg-cream rounded-2xl overflow-hidden">
+    <div class="grid md:grid-cols-2 items-center">
+      <div class="p-8 md:p-16">
+        <p class="uppercase tracking-[4px] text-sm mb-5">
+          New Collection 2026
+        </p>
+        <h2 class="text-5xl md:text-7xl font-black leading-tight">
+          WEAR YOUR<br>OWN STYLE.
+        </h2>
+        <p class="text-gray-600 mt-5 mb-8">
+          Discover timeless fashion. Express yourself with
+          our latest clothing collection.
+        </p>
+        <a href="#shop"
+          class="inline-block bg-black text-white px-8 py-4 hover:bg-gray-700 transition">
+          SHOP NOW →
+        </a>
+      </div>
+
+      <img
+        src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1000"
+        class="w-full h-[400px] md:h-[550px] object-cover"
+        alt="Fashion collection">
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section id="collection" class="px-6 md:px-16 py-20">
+    <div class="text-center mb-10">
+      <p class="text-sm tracking-widest text-gray-500">EXPLORE</p>
+      <h2 class="text-4xl font-bold mt-2">Shop By Category</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+      <a href="#shop" class="relative group overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=700"
+          class="h-80 w-full object-cover group-hover:scale-105 transition duration-500">
+        <span class="absolute bottom-5 left-5 text-white text-2xl font-bold">
+          WOMEN →
+        </span>
+      </a>
+
+      <a href="#shop" class="relative group overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=700"
+          class="h-80 w-full object-cover group-hover:scale-105 transition duration-500">
+        <span class="absolute bottom-5 left-5 text-white text-2xl font-bold">
+          MEN →
+        </span>
+      </a>
+
+      <a href="#shop" class="relative group overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700"
+          class="h-80 w-full object-cover group-hover:scale-105 transition duration-500">
+        <span class="absolute bottom-5 left-5 text-white text-2xl font-bold">
+          ACCESSORIES →
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="shop" class="px-6 md:px-16 py-16 bg-gray-50">
+    <div class="flex justify-between items-center mb-10">
+      <div>
+        <p class="text-gray-500 tracking-widest text-sm">OUR COLLECTION</p>
+        <h2 class="text-4xl font-bold mt-2">Trending Products</h2>
+      </div>
+      <a href="#shop" class="underline text-sm">View All</a>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+
+      <div class="product bg-white">
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"
+          class="w-full h-64 object-cover" alt="Classic T-shirt">
+        <div class="p-4">
+          <p class="text-xs text-gray-500">MEN'S FASHION</p>
+          <h3 class="font-semibold mt-2">Classic T-Shirt</h3>
+          <p class="font-bold mt-2">৳ 1,250</p>
+          <button onclick="addCart('Classic T-Shirt',1250)"
+            class="bg-black text-white w-full py-3 mt-4 hover:bg-gray-700">
+            Add To Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product bg-white">
+        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600"
+          class="w-full h-64 object-cover" alt="Jacket">
+        <div class="p-4">
+          <p class="text-xs text-gray-500">MEN'S FASHION</p>
+          <h3 class="font-semibold mt-2">Premium Jacket</h3>
+          <p class="font-bold mt-2">৳ 3,500</p>
+          <button onclick="addCart('Premium Jacket',3500)"
+            class="bg-black text-white w-full py-3 mt-4 hover:bg-gray-700">
+            Add To Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product bg-white">
+        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600"
+          class="w-full h-64 object-cover" alt="Fashion coat">
+        <div class="p-4">
+          <p class="text-xs text-gray-500">WOMEN'S FASHION</p>
+          <h3 class="font-semibold mt-2">Casual Outfit</h3>
+          <p class="font-bold mt-2">৳ 2,200</p>
+          <button onclick="addCart('Casual Outfit',2200)"
+            class="bg-black text-white w-full py-3 mt-4 hover:bg-gray-700">
+            Add To Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="product bg-white">
+        <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=600"
+          class="w-full h-64 object-cover" alt="Denim jeans">
+        <div class="p-4">
+          <p class="text-xs text-gray-500">DENIM COLLECTION</p>
+          <h3 class="font-semibold mt-2">Classic Denim</h3>
+          <p class="font-bold mt-2">৳ 1,850</p>
+          <button onclick="addCart('Classic Denim',1850)"
+            class="bg-black text-white w-full py-3 mt-4 hover:bg-gray-700">
+            Add To Cart
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Offer -->
+  <section class="mx-4 md:mx-10 my-20 bg-dark text-white text-center py-20">
+    <p class="tracking-[4px] text-sm">LIMITED TIME OFFER</p>
+    <h2 class="text-4xl md:text-6xl font-black mt-5">
+      UP TO 40% OFF
+    </h2>
+    <p class="text-gray-300 mt-4">
+      Upgrade your wardrobe with our exclusive collection.
+    </p>
+    <a href="#shop"
+      class="inline-block bg-white text-black px-9 py-4 mt-8 hover:bg-gray-200">
+      EXPLORE NOW
+    </a>
+  </section>
+
+  <!-- Newsletter -->
+  <section id="about" class="text-center px-6 py-16">
+    <h2 class="text-3xl font-bold">Join Our Newsletter</h2>
+    <p class="text-gray-500 mt-3">
+      Get updates about new collections and special offers.
+    </p>
+    <form onsubmit="subscribe(event)"
+      class="flex max-w-lg mx-auto mt-7 border border-gray-300">
+      <input id="email" type="email" required
+        placeholder="Enter your email"
+        class="flex-1 min-w-0 p-4 outline-none">
+      <button class="bg-black text-white px-6">
+        Subscribe
+      </button>
+    </form>
+    <p id="subscribeMessage" class="mt-3 text-sm"></p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white px-6 md:px-16 py-12">
+    <div class="grid md:grid-cols-3 gap-10">
+      <div>
+        <h2 class="text-3xl font-black">THREADS.</h2>
+        <p class="text-gray-400 mt-4">
+          Fashion is more than clothes. It's your identity.
+        </p>
+      </div>
+      <div>
+        <h3 class="font-bold mb-4">QUICK LINKS</h3>
+        <p class="text-gray-400 leading-8">
+          Home<br>Shop<br>Collections<br>Contact
+        </p>
+      </div>
+      <div>
+        <h3 class="font-bold mb-4">CONTACT</h3>
+        <p class="text-gray-400 leading-8">
+          Email: hello@example.com<br>
+          Location: Dhaka, Bangladesh
+        </p>
+      </div>
+    </div>
+    <div class="border-t border-gray-700 mt-10 pt-6 text-center text-gray-500 text-sm">
+      © 2026 THREADS. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    let cart = [];
+
+    function addCart(name, price) {
+      cart.push({name, price});
+      document.getElementById('cartCount').textContent = cart.length;
+      alert(name + ' added to your cart!');
+    }
+
+    function showCart() {
+      if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+      }
+
+      let total = cart.reduce((sum, item) => sum + item.price, 0);
+      let items = cart.map(item => item.name + ' - ৳' + item.price).join('\n');
+      alert(items + '\n\nTotal: ৳' + total);
+    }
+
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function subscribe(event) {
+      event.preventDefault();
+      document.getElementById('subscribeMessage').textContent =
+        'Thank you for subscribing!';
+      document.getElementById('email').value = '';
+    }
+  </script>
+
+</body>
+</html>
